@@ -1,0 +1,6 @@
+.gradle/
+build/
+local.properties
+*.iso
+*.xex
+game/

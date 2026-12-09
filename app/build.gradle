@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'dev.forgeframe.xboxnative'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'dev.forgeframe.xboxnative'
+        minSdk 31
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+    }
+    // A fixed, public development key so each new APK installs over the last
+    // one. It is not a secret; a release key can replace it later.
+    signingConfigs {
+        dev {
+            storeFile file('xboxnative-dev.keystore')
+            storePassword 'android'
+            keyAlias 'xboxnative'
+            keyPassword 'android'
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.dev }
+        release { signingConfig signingConfigs.dev; minifyEnabled false }
+    }
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
